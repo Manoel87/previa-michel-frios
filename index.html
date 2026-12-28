@@ -4,20 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michel Frios e Laticínios — Catálogo | Rio Doce, Olinda</title>
-<meta name="description" content="Queijos, frios e laticínios selecionados em Rio Doce, Olinda. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="description" content="Catálogo da Michel Frios e Laticínios, em Rio Doce, Olinda. Queijos, kits, frios e laticínios com preços. Monte seu pedido e envie pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wine-950:#1d080d; --wine-900:#2a0e14; --wine-800:#3a141d; --wine-700:#4c1c28;
-  --cream:#f7f1e5; --cream-2:#f1e7d5; --paper:#fffdf8;
-  --gold:#c6a15b; --gold-soft:#e3c98f; --gold-line:rgba(198,161,91,.45);
-  --ink:#2a1c14; --muted:#7d6a58; --line:rgba(74,50,32,.14);
-  --shadow:0 24px 48px -24px rgba(42,14,20,.28);
-  --shadow-sm:0 10px 28px -14px rgba(42,14,20,.25);
-  --r-lg:24px; --r-md:16px; --r-sm:12px;
-  --header-h:64px;
+  /* Psicologia das cores p/ loja de frios + harmonia com a logo original (azul/vermelho/dourado):
+     azul-marinho = frescor, frio e confiança · bordô/vermelho = apetite e vontade de comprar
+     dourado = queijo, calor e qualidade · creme = leite, laticínios e limpeza */
+  --navy-950:#071a33; --navy-900:#0a2547; --navy-800:#10315c;
+  --wine:#7a1f2b; --wine-dark:#5c1620;
+  --gold:#c9a24b; --gold-soft:#e6cd8f; --gold-line:rgba(201,162,75,.45);
+  --cream:#faf5ea; --cream-2:#f3ead7; --paper:#fffdf7;
+  --ink:#1e2430; --muted:#6d6a5e; --line:rgba(16,49,92,.13);
+  --green:#2e7d4f;
+  --shadow:0 22px 44px -22px rgba(7,26,51,.30);
+  --shadow-sm:0 10px 26px -14px rgba(7,26,51,.25);
+  --r-lg:20px; --r-md:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -25,247 +29,207 @@ body{font-family:"Manrope",system-ui,-apple-system,sans-serif;background:var(--c
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
-::selection{background:var(--gold);color:var(--wine-950)}
-.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
-.serif{font-family:"Fraunces",Georgia,serif}
+::selection{background:var(--gold);color:var(--navy-950)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+svg.ic{width:17px;height:17px;flex:0 0 auto}
 
-/* ---------- Header ---------- */
-header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
-  background:rgba(29,8,13,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
-  border-bottom:1px solid rgba(198,161,91,.22)}
-.header-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-line);flex:0 0 auto}
-.brand-name{color:var(--cream);font-family:"Fraunces",serif;font-size:19px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
-.brand-name em{font-style:italic;color:var(--gold-soft);font-weight:500}
-.brand-sub{display:block;font-family:"Manrope",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,241,229,.55);margin-top:1px}
-.header-actions{display:flex;align-items:center;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:700;font-size:14px;
-  padding:12px 22px;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap}
+/* ===== Topo da loja ===== */
+.storebar{position:sticky;top:0;z-index:60;background:rgba(7,26,51,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--gold-line);color:var(--cream)}
+.storebar-in{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:0 0 auto;border:2px solid var(--gold-line);background:#fff}
+.store-id{min-width:0;flex:1}
+.store-name{font-family:"Fraunces",Georgia,serif;font-size:clamp(20px,3.4vw,27px);font-weight:600;line-height:1.12;letter-spacing:.01em}
+.store-name em{font-style:italic;color:var(--gold-soft);font-weight:500}
+.store-line{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:5px;font-size:13px;font-weight:600;color:rgba(250,245,234,.78)}
+.store-line span{display:inline-flex;align-items:center;gap:6px}
+.store-line svg{width:14px;height:14px;color:var(--gold-soft)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:999px;border:1px solid rgba(250,245,234,.25);white-space:nowrap}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#9aa3ad}
+.status.open .dot{background:#3ecf7a;box-shadow:0 0 0 4px rgba(62,207,122,.18)}
+.status.closed .dot{background:#e0655a;box-shadow:0 0 0 4px rgba(224,101,90,.16)}
+.store-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:800;font-size:14px;padding:12px 22px;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap}
 .btn svg{width:17px;height:17px;flex:0 0 auto}
-.btn-gold{background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:var(--wine-950);box-shadow:0 12px 26px -12px rgba(198,161,91,.75)}
+.btn-gold{background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:var(--navy-950);box-shadow:0 12px 26px -12px rgba(201,162,75,.8)}
 .btn-gold:hover{transform:translateY(-1px)}
-.btn-outline{border:1px solid rgba(247,241,229,.35);color:var(--cream)}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-wine:hover{background:var(--wine-dark)}
+.btn-outline{border:1px solid rgba(250,245,234,.4);color:var(--cream)}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold-soft)}
-.btn-sm{padding:9px 18px;font-size:13px}
-.bag-btn{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--cream);border:1px solid rgba(247,241,229,.28);
-  border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;transition:border-color .25s ease}
+.bag-btn{position:relative;display:inline-flex;align-items:center;gap:8px;color:var(--cream);border:1px solid rgba(250,245,234,.32);border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:800;transition:border-color .25s ease}
 .bag-btn:hover{border-color:var(--gold)}
-.bag-btn svg{width:16px;height:16px}
-.bag-count{position:absolute;top:-7px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);
-  color:var(--wine-950);font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center}
+.bag-count{position:absolute;top:-7px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--wine);color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid var(--navy-950)}
 .bag-count.on{display:inline-flex}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;color:var(--cream);
-  background:
-    radial-gradient(900px 520px at 85% -10%,rgba(198,161,91,.28),transparent 60%),
-    radial-gradient(700px 500px at -10% 110%,rgba(120,40,55,.55),transparent 60%),
-    linear-gradient(155deg,var(--wine-800) 0%,var(--wine-900) 52%,var(--wine-950) 100%);
-  padding:calc(var(--header-h) + 72px) 0 0}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(rgba(247,241,229,.05) 1px,transparent 1px);background-size:26px 26px;
-  mask-image:linear-gradient(180deg,black,transparent 75%);-webkit-mask-image:linear-gradient(180deg,black,transparent 75%)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.hero h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(46px,7.2vw,84px);line-height:1.02;letter-spacing:-.01em;margin:20px 0 0}
+/* ===== Faixa da loja ===== */
+.hero{color:var(--cream);background:
+  radial-gradient(820px 420px at 88% -20%,rgba(201,162,75,.30),transparent 60%),
+  radial-gradient(640px 420px at -8% 115%,rgba(122,31,43,.50),transparent 62%),
+  linear-gradient(150deg,var(--navy-800) 0%,var(--navy-900) 55%,var(--navy-950) 100%);
+  padding:44px 0 40px}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(32px,5.4vw,54px);line-height:1.08;max-width:15em}
 .hero h1 em{font-style:italic;color:var(--gold-soft)}
-.gold-rule{width:72px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:28px 0}
-.hero-lead{font-size:clamp(16px,2vw,18.5px);color:rgba(247,241,229,.78);max-width:34em;font-weight:500}
-.hero-lead strong{color:var(--cream);font-weight:700}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
-.hero-cta .btn{padding:15px 28px;font-size:15px}
-.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;color:rgba(247,241,229,.72);font-size:13.5px;font-weight:600}
-.hero-meta span{display:inline-flex;align-items:center;gap:8px}
-.hero-meta svg{width:16px;height:16px;color:var(--gold);flex:0 0 auto}
-.hero-card{position:relative;justify-self:end;width:min(360px,100%)}
-.hero-card-frame{position:relative;border:1px solid var(--gold-line);border-radius:28px;padding:36px 32px 30px;text-align:center;
-  background:linear-gradient(170deg,rgba(247,241,229,.07),rgba(247,241,229,.02));backdrop-filter:blur(6px)}
-.hero-card-frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(198,161,91,.25);border-radius:22px;pointer-events:none}
-.hero-card img{width:148px;height:148px;border-radius:50%;object-fit:cover;margin:0 auto;border:1px solid var(--gold-line);
-  box-shadow:0 24px 44px -18px rgba(0,0,0,.65)}
-.hero-card .hc-name{font-family:"Fraunces",serif;font-size:25px;font-weight:600;margin-top:22px}
-.hero-card .hc-name em{font-style:italic;color:var(--gold-soft);font-weight:500}
-.hero-card .hc-sub{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,241,229,.55);margin-top:8px}
-.hero-card .hc-line{width:44px;height:1px;background:var(--gold);margin:20px auto;opacity:.7}
-.hero-card .hc-text{font-size:14px;color:rgba(247,241,229,.75)}
-.hero-strip{position:relative;z-index:1;margin-top:72px;border-top:1px solid rgba(198,161,91,.22);
-  background:rgba(20,5,8,.35)}
-.hero-strip-in{display:grid;grid-template-columns:repeat(3,1fr)}
-.strip-item{display:flex;gap:16px;align-items:flex-start;padding:26px 28px}
-.strip-item + .strip-item{border-left:1px solid rgba(198,161,91,.16)}
-.strip-item svg{width:22px;height:22px;color:var(--gold);flex:0 0 auto;margin-top:2px}
-.strip-item h3{font-family:"Fraunces",serif;font-size:17.5px;font-weight:600;color:var(--cream)}
-.strip-item p{font-size:13.5px;color:rgba(247,241,229,.66);margin-top:3px}
+.hero p.lead{margin-top:14px;font-size:clamp(15.5px,2vw,17.5px);color:rgba(250,245,234,.82);max-width:38em;font-weight:500}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-cta .btn{padding:14px 26px;font-size:15px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.info-card{background:rgba(250,245,234,.06);border:1px solid rgba(201,162,75,.28);border-radius:var(--r-md);padding:18px}
+.info-card svg{width:20px;height:20px;color:var(--gold-soft)}
+.info-card h3{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,245,234,.58);margin:10px 0 5px}
+.info-card p{font-size:14.5px;font-weight:700;line-height:1.45}
+.info-card p small{display:block;font-weight:500;color:rgba(250,245,234,.66);font-size:12.5px;margin-top:2px}
+.info-card a:hover{color:var(--gold-soft)}
 
-/* ---------- Sections ---------- */
-section{padding:88px 0}
-.sec-head{max-width:640px;margin-bottom:40px}
-.sec-head h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.08;margin-top:14px}
-.sec-head h2 em{font-style:italic;color:var(--wine-700)}
-.sec-head p{color:var(--muted);margin-top:14px;font-size:16px}
-
-/* ---------- Toolbar / catálogo ---------- */
-.toolbar{position:sticky;top:var(--header-h);z-index:50;margin:0 -20px;padding:16px 20px;
-  background:rgba(247,241,229,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)}
-.search{position:relative;max-width:520px}
+/* ===== Catálogo ===== */
+section{padding:56px 0}
+.sec-head{max-width:680px;margin-bottom:8px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--wine)}
+.sec-head h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin-top:10px}
+.sec-head h2 em{font-style:italic;color:var(--navy-800)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:15.5px}
+.price-note{margin-top:14px;font-size:13px;color:#7a6a4d;background:#fdf6e3;border:1px solid rgba(201,162,75,.4);border-radius:12px;padding:12px 16px}
+.price-note strong{color:var(--wine)}
+.toolbar{position:sticky;top:88px;z-index:50;margin:22px -20px 0;padding:14px 20px;background:rgba(250,245,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.search{position:relative;max-width:540px}
 .search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted);pointer-events:none}
-.search input{width:100%;padding:14px 18px 14px 48px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
-  font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .25s ease,box-shadow .25s ease}
-.search input::placeholder{color:#a8937c}
-.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(198,161,91,.16)}
-.filters{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.search input{width:100%;padding:14px 18px 14px 48px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .25s ease,box-shadow .25s ease}
+.search input::placeholder{color:#a39a86}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+.filters{display:flex;gap:8px;margin-top:13px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;
-  font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;transition:all .25s ease}
+.pill{flex:0 0 auto;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:700;color:var(--muted);transition:all .25s ease}
 .pill:hover{border-color:var(--gold);color:var(--ink)}
-.pill.active{background:var(--wine-900);border-color:var(--wine-900);color:var(--cream)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(198,161,91,.5)}
-.card-tile{position:relative;height:132px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card-tile::after{content:"";position:absolute;inset:0;background:radial-gradient(320px 160px at 80% -20%,rgba(227,201,143,.35),transparent 65%)}
-.card-tile .initial{font-family:"Fraunces",serif;font-style:italic;font-weight:500;font-size:76px;line-height:1;color:rgba(247,241,229,.92);position:relative;z-index:1}
-.card-tile .tile-cat{position:absolute;left:16px;bottom:12px;z-index:1;font-size:9.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,241,229,.72)}
-.card-tile .tile-ring{position:absolute;right:-34px;top:-34px;width:110px;height:110px;border:1px solid rgba(227,201,143,.4);border-radius:50%}
-.t-queijos{background:linear-gradient(150deg,#5a2231,var(--wine-900))}
-.t-provolone{background:linear-gradient(150deg,#4a2c1c,#2b170e)}
-.t-kits{background:linear-gradient(150deg,#3d2b12,#211708)}
-.t-laticinios{background:linear-gradient(150deg,#31402c,#1a2417)}
-.t-congelados{background:linear-gradient(150deg,#26343e,#121c22)}
-.t-doces{background:linear-gradient(150deg,#5c3418,#331c0a)}
-.card-body{padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card-body h3{font-family:"Fraunces",serif;font-size:19px;font-weight:600;line-height:1.22}
+.pill.active{background:var(--navy-900);border-color:var(--navy-900);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(201,162,75,.55)}
+.card-tile{position:relative;height:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card-tile::after{content:"";position:absolute;inset:0;background:radial-gradient(300px 150px at 82% -20%,rgba(230,205,143,.38),transparent 65%)}
+.card-tile .initial{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:66px;line-height:1;color:rgba(250,245,234,.94);position:relative;z-index:1}
+.card-tile .tile-cat{position:absolute;left:15px;bottom:11px;z-index:1;font-size:9.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(250,245,234,.75)}
+.card-tile .tile-ring{position:absolute;right:-32px;top:-32px;width:104px;height:104px;border:1px solid rgba(230,205,143,.42);border-radius:50%}
+.t-queijos{background:linear-gradient(150deg,#8a5a17,#5c3a0c)}        /* dourado queijo */
+.t-provolone{background:linear-gradient(150deg,var(--wine),var(--wine-dark))} /* bordô apetite */
+.t-kits{background:linear-gradient(150deg,#6d4c12,#40300c)}
+.t-laticinios{background:linear-gradient(150deg,var(--navy-800),var(--navy-950))} /* azul frescor */
+.t-congelados{background:linear-gradient(150deg,#1d4a63,#0d2a3a)}
+.t-doces{background:linear-gradient(150deg,#7c3f16,#4a2408)}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h3{font-family:"Fraunces",Georgia,serif;font-size:18.5px;font-weight:600;line-height:1.22}
 .card-body p{font-size:13.5px;color:var(--muted);flex:1}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
-.price{display:flex;flex-direction:column;gap:2px}
-.price b{font-family:"Fraunces",serif;font-size:21px;font-weight:600;color:var(--wine-900);letter-spacing:.01em;line-height:1}
-.price b small{font-family:"Manrope",sans-serif;font-size:11px;font-weight:700;color:#9a7b45;letter-spacing:.04em}
-.price span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a08b6d}
-.price-note{margin-top:18px;font-size:12.5px;color:#8a755a;letter-spacing:.02em}
-.price-note strong{color:#9a7b45}
-.drawer-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.drawer-subtotal b{font-family:"Fraunces",serif;font-size:20px;color:var(--wine-900)}
-.add-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--wine-900);
-  color:var(--wine-900);font-size:13px;font-weight:800;transition:all .25s ease}
+.card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.price{display:flex;flex-direction:column;gap:3px;min-width:0}
+.price b{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:600;color:var(--wine);line-height:1;letter-spacing:.01em}
+.price b small{font-family:"Manrope",sans-serif;font-size:11px;font-weight:700;color:#8a6d2f}
+.price span{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a08b6d}
+.add-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:var(--navy-900);color:var(--cream);font-size:13px;font-weight:800;transition:all .25s ease;flex:0 0 auto}
 .add-btn svg{width:13px;height:13px}
-.add-btn:hover{background:var(--wine-900);color:var(--cream)}
-.add-btn.in{background:var(--gold);border-color:var(--gold);color:var(--wine-950)}
-.empty{display:none;text-align:center;padding:72px 20px;color:var(--muted)}
-.empty .serif{font-size:26px;color:var(--ink);display:block;margin-bottom:8px}
+.add-btn:hover{background:var(--wine)}
+.add-btn.in{background:var(--green)}
+.empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+.empty .serif{font-family:"Fraunces",Georgia,serif;font-size:25px;color:var(--ink);display:block;margin-bottom:8px}
 
-/* ---------- Como pedir ---------- */
+/* ===== Como pedir ===== */
 .how{background:var(--cream-2);border-block:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px}
-.step-num{font-family:"Fraunces",serif;font-style:italic;font-size:44px;color:var(--gold);line-height:1}
-.step h3{font-family:"Fraunces",serif;font-size:21px;font-weight:600;margin:16px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+.step-num{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:40px;color:var(--gold);line-height:1}
+.step h3{font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:600;margin:14px 0 8px}
 .step p{font-size:14.5px;color:var(--muted)}
 
-/* ---------- Localização ---------- */
-.visit{color:var(--cream);position:relative;overflow:hidden;
-  background:radial-gradient(800px 460px at 90% 0%,rgba(198,161,91,.22),transparent 60%),
-  linear-gradient(155deg,var(--wine-800),var(--wine-950))}
-.visit-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.visit h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.1;margin-top:14px}
+/* ===== Loja / contato ===== */
+.visit{color:var(--cream);background:radial-gradient(760px 420px at 92% 0%,rgba(201,162,75,.24),transparent 60%),linear-gradient(155deg,var(--navy-800),var(--navy-950))}
+.visit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.visit .eyebrow{color:var(--gold-soft)}
+.visit h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(30px,4.4vw,44px);line-height:1.12;margin-top:10px}
 .visit h2 em{font-style:italic;color:var(--gold-soft)}
-.visit p.lead{color:rgba(247,241,229,.74);margin-top:16px;max-width:32em}
-.visit-list{display:grid;gap:0;margin-top:8px}
-.visit-row{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(198,161,91,.18)}
-.visit-row:first-child{padding-top:0}
-.visit-row svg{width:20px;height:20px;color:var(--gold);flex:0 0 auto;margin-top:3px}
-.visit-row .vr-label{font-size:10px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,241,229,.5)}
-.visit-row .vr-value{font-size:16.5px;font-weight:600;margin-top:4px}
-.visit-row .vr-value small{display:block;font-weight:500;color:rgba(247,241,229,.62);font-size:13.5px;margin-top:2px}
+.visit p.lead{color:rgba(250,245,234,.78);margin-top:14px;max-width:33em}
+.visit-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.visit-list{display:grid}
+.visit-row{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(201,162,75,.2)}
+.visit-row:first-child{padding-top:2px}
+.visit-row svg{width:20px;height:20px;color:var(--gold-soft);flex:0 0 auto;margin-top:3px}
+.vr-label{font-size:10px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:rgba(250,245,234,.52)}
+.vr-value{font-size:16px;font-weight:700;margin-top:4px;line-height:1.5}
+.vr-value small{display:block;font-weight:500;color:rgba(250,245,234,.66);font-size:13px}
 .visit-row a:hover{color:var(--gold-soft)}
 
-/* ---------- Footer ---------- */
-footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120px;border-top:1px solid rgba(198,161,91,.18)}
-.footer-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-.footer-brand{display:flex;align-items:center;gap:12px}
-.footer-brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--gold-line)}
-.footer-brand .serif{color:var(--cream);font-size:17px;font-weight:600}
-.credit{font-size:12px;letter-spacing:.06em}
+/* ===== Rodapé ===== */
+footer{background:var(--navy-950);color:rgba(250,245,234,.68);padding:40px 0 118px;border-top:1px solid rgba(201,162,75,.2)}
+.footer-in{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.footer-brand{display:flex;gap:14px;align-items:center}
+.footer-brand img{width:52px;height:52px;border-radius:13px;object-fit:cover;border:1px solid var(--gold-line)}
+.footer-brand .fname{font-family:"Fraunces",Georgia,serif;color:var(--cream);font-size:18px;font-weight:600}
+.footer-brand p{font-size:12.5px;margin-top:2px;line-height:1.6}
+.credit{font-size:12px;letter-spacing:.05em;padding-top:6px}
 
-/* ---------- Sacola flutuante + drawer ---------- */
-.float-bag{position:fixed;left:16px;right:16px;bottom:16px;z-index:55;display:none;align-items:center;justify-content:space-between;gap:14px;
-  background:var(--wine-900);color:var(--cream);border:1px solid var(--gold-line);border-radius:18px;padding:14px 18px;
-  box-shadow:0 24px 44px -16px rgba(29,8,13,.55);text-align:left}
+/* ===== Sacola ===== */
+.float-bag{position:fixed;left:16px;right:16px;bottom:16px;z-index:55;display:none;align-items:center;justify-content:space-between;gap:14px;background:var(--navy-900);color:var(--cream);border:1px solid var(--gold-line);border-radius:18px;padding:14px 18px;box-shadow:0 24px 44px -16px rgba(7,26,51,.55);text-align:left}
 .float-bag.on{display:flex}
 .float-bag b{font-size:15px}
-.float-bag small{display:block;color:rgba(247,241,229,.62);font-size:12px;font-weight:600}
-.float-bag .fb-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(160deg,var(--gold-soft),var(--gold));
-  color:var(--wine-950);font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:999px;white-space:nowrap}
-.scrim{position:fixed;inset:0;background:rgba(20,5,8,.55);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.float-bag small{display:block;color:rgba(250,245,234,.64);font-size:12px;font-weight:600}
+.fb-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(160deg,var(--gold-soft),var(--gold));color:var(--navy-950);font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(7,26,51,.55);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s ease}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:80;background:var(--paper);
-  transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
-  box-shadow:-32px 0 64px -32px rgba(29,8,13,.5)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:80;background:var(--paper);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-32px 0 64px -32px rgba(7,26,51,.5)}
 .drawer.on{transform:none}
-.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 26px 18px;border-bottom:1px solid var(--line)}
-.drawer-head h3{font-family:"Fraunces",serif;font-size:26px;font-weight:600;margin-top:6px}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 26px 16px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:"Fraunces",Georgia,serif;font-size:25px;font-weight:600;margin-top:5px}
 .drawer-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .25s ease;flex:0 0 auto}
 .drawer-close:hover{border-color:var(--gold);rotate:90deg}
 .drawer-close svg{width:15px;height:15px}
-.drawer-items{flex:1;overflow-y:auto;padding:8px 26px}
-.drawer-empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:14.5px}
-.drawer-empty .serif{display:block;font-size:23px;color:var(--ink);margin-bottom:8px}
-.d-item{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.drawer-items{flex:1;overflow-y:auto;padding:6px 26px}
+.drawer-empty{text-align:center;color:var(--muted);padding:52px 12px;font-size:14.5px}
+.drawer-empty .serif{font-family:"Fraunces",Georgia,serif;display:block;font-size:22px;color:var(--ink);margin-bottom:8px}
+.d-item{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
 .d-item-info{flex:1;min-width:0}
-.d-item-info h4{font-family:"Fraunces",serif;font-size:16.5px;font-weight:600;line-height:1.25}
-.d-item-info span{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#9a7b45}
+.d-item-info h4{font-family:"Fraunces",Georgia,serif;font-size:16px;font-weight:600;line-height:1.25}
+.d-item-info span{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8a6d2f}
+.d-item-info small{color:var(--wine);font-weight:800}
 .qty{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
-.qty button{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;transition:background .2s ease}
+.qty button{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
 .qty button:hover{background:var(--cream-2)}
 .qty b{min-width:24px;text-align:center;font-size:14px}
-.drawer-foot{padding:20px 26px 26px;border-top:1px solid var(--line);background:var(--cream)}
-.drawer-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.drawer-total span{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.drawer-total b{font-family:"Fraunces",serif;font-size:22px}
-.drawer-note{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-.drawer-foot label{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.drawer-foot textarea{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);padding:12px 14px;
-  font:inherit;font-size:14px;resize:vertical;min-height:64px;outline:none;margin-bottom:16px}
+.drawer-foot{padding:18px 26px 24px;border-top:1px solid var(--line);background:var(--cream)}
+.drawer-total,.drawer-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:12px}
+.drawer-total span,.drawer-subtotal span{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.drawer-total b{font-family:"Fraunces",Georgia,serif;font-size:21px}
+.drawer-subtotal b{font-family:"Fraunces",Georgia,serif;font-size:22px;color:var(--wine)}
+.drawer-note{font-size:12.5px;color:var(--muted);margin:8px 0 14px}
+.drawer-foot label{display:block;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.drawer-foot textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;font:inherit;font-size:14px;resize:vertical;min-height:60px;outline:none;margin-bottom:14px}
 .drawer-foot textarea:focus{border-color:var(--gold)}
 .btn-send{width:100%;padding:16px;font-size:15px}
 .btn-send[aria-disabled="true"]{opacity:.45;pointer-events:none}
-
-/* ---------- Reveal ---------- */
-.reveal{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;translate:0 22px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;translate:0 0}
 
-/* ---------- Responsivo ---------- */
-@media(max-width:1024px){
-  .grid{grid-template-columns:repeat(3,1fr)}
-  .hero-grid{gap:40px}
-}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.info-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){
-  section{padding:64px 0}
-  .hero{padding-top:calc(var(--header-h) + 48px)}
-  .hero-grid{grid-template-columns:1fr;gap:44px}
-  .hero-card{justify-self:start;width:min(340px,100%)}
-  .hero-strip-in{grid-template-columns:1fr}
-  .strip-item{padding:20px 4px}
-  .strip-item + .strip-item{border-left:none;border-top:1px solid rgba(198,161,91,.16)}
-  .visit-grid{grid-template-columns:1fr;gap:40px}
+  section{padding:44px 0}
+  .logo{width:54px;height:54px;border-radius:14px}
+  .toolbar{top:78px}
+  .store-actions .btn{display:none}
+  .visit-grid{grid-template-columns:1fr;gap:36px}
   .steps{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
-  .brand-sub{display:none}
-  .header-actions .btn{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:13px}
 }
-@media(max-width:480px){
+@media(max-width:520px){
   .wrap{width:calc(100% - 32px)}
-  .toolbar{margin:0 -16px;padding:14px 16px}
-  .card-tile{height:104px}
-  .card-tile .initial{font-size:58px}
-  .card-body{padding:16px 16px 14px}
-  .card-body h3{font-size:16.5px}
+  .toolbar{margin:22px -16px 0;padding:13px 16px}
+  .info-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .info-card{padding:14px}
+  .card-tile{height:96px}
+  .card-tile .initial{font-size:52px}
+  .card-body{padding:15px}
+  .card-body h3{font-size:16px}
   .card-foot{flex-direction:column;align-items:stretch;gap:10px}
   .add-btn{justify-content:center}
-  .hero-cta .btn{flex:1;padding:15px 16px}
-  .hero-meta{gap:16px}
+  .hero-cta .btn{flex:1;padding:14px 14px}
+  .bag-btn{padding:10px 14px}
+  .store-line{font-size:12px;gap:4px 12px}
+  .store-line span:first-child{display:none}
+  .status{padding:5px 10px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -276,72 +240,62 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 </head>
 <body>
 
-<header>
-  <div class="wrap header-in">
-    <a class="brand" href="#topo" aria-label="Michel Frios e Laticínios — início">
-      <img src="assets/logo.jpg" alt="">
-      <span>
-        <span class="brand-name">Michel <em>Frios</em></span>
-        <span class="brand-sub">E Laticínios · Olinda</span>
-      </span>
-    </a>
-    <div class="header-actions">
+<header class="storebar">
+  <div class="wrap storebar-in">
+    <img class="logo" src="assets/logo.jpg" alt="Michel Frios e Laticínios">
+    <div class="store-id">
+      <p class="store-name">Michel <em>Frios e Laticínios</em></p>
+      <p class="store-line">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Rua Bacharel José Mário de Oliveira, 6 · Rio Doce, Olinda</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span id="hoursLine">Seg a sáb 8h–19h · Dom 8h–12h</span></span>
+      </p>
+    </div>
+    <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">Horário da loja</span></span>
+    <div class="store-actions">
       <button class="bag-btn" id="openBag" type="button" aria-label="Abrir minha lista de pedido">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
         Minha lista
         <span class="bag-count" id="bagCount">0</span>
       </button>
-      <a class="btn btn-gold btn-sm" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Michel%20Frios%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
+      <a class="btn btn-gold" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Michel%20Frios%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-        Pedir agora
+        Pedir no WhatsApp
       </a>
     </div>
   </div>
 </header>
 
-<div class="hero" id="topo">
-  <div class="wrap hero-grid">
-    <div class="reveal in">
-      <p class="eyebrow">Rio Doce · Olinda — Pernambuco</p>
-      <h1>Frios &amp; laticínios<br>com <em>seleção</em> de verdade.</h1>
-      <div class="gold-rule"></div>
-      <p class="hero-lead">Queijos, kits e laticínios escolhidos a dedo, <strong>entrega em domicílio</strong> e promoções novas todos os dias. Monte sua lista aqui e envie o pedido organizado direto para o nosso WhatsApp.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold" href="#catalogo">Ver o catálogo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-        </a>
-        <a class="btn btn-outline" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Quero%20saber%20as%20promo%C3%A7%C3%B5es%20de%20hoje%20da%20Michel%20Frios." target="_blank" rel="noopener">Promoções de hoje</a>
-      </div>
-      <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Rio Doce, Olinda</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M6 17h4l2.5-6H16M14.5 6H17l1 11M9.5 11H6.8"/></svg>Entrega em domicílio</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>Pedido pelo WhatsApp</span>
-      </div>
+<div class="hero">
+  <div class="wrap">
+    <h1>Queijo, frios e laticínios aqui de <em>Rio Doce</em>, com preço na tela.</h1>
+    <p class="lead">Escolha o que você quer, monte sua lista e envie o pedido pronto pro nosso WhatsApp. Se preferir, passa aqui na loja — a gente te espera.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#catalogo">Ver produtos e preços
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+      </a>
+      <a class="btn btn-outline" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Quais%20s%C3%A3o%20as%20promo%C3%A7%C3%B5es%20de%20hoje%20na%20Michel%20Frios%3F" target="_blank" rel="noopener">Promoções de hoje</a>
     </div>
-    <div class="hero-card reveal in">
-      <div class="hero-card-frame">
-        <img src="assets/logo.jpg" alt="Michel Frios e Laticínios">
-        <p class="hc-name">Michel <em>Frios</em></p>
-        <p class="hc-sub">E Laticínios</p>
-        <div class="hc-line"></div>
-        <p class="hc-text">O melhor em frios e laticínios — sabor e qualidade para a sua família.</p>
-      </div>
-    </div>
-  </div>
 
-  <div class="hero-strip">
-    <div class="wrap hero-strip-in">
-      <div class="strip-item">
+    <div class="info-grid">
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <h3>Endereço</h3>
+        <p>Rua Bacharel José Mário de Oliveira, 6<small>Rio Doce, Olinda/PE · perto do Dedé Refeição</small></p>
+      </div>
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <h3>Horário</h3>
+        <p>Seg a sáb · 8h às 19h<small>Domingo · 8h às 12h</small></p>
+      </div>
+      <div class="info-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M6 17h4l2.5-6H16M14.5 6H17l1 11M9.5 11H6.8"/></svg>
-        <div><h3>Entrega em domicílio</h3><p>Receba em casa, sem sair para o mercado.</p></div>
+        <h3>Entrega</h3>
+        <p>Entregamos em domicílio<small>Combine taxa e prazo no WhatsApp</small></p>
       </div>
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
-        <div><h3>Promoções todos os dias</h3><p>Ofertas diárias nos stories e no grupo de promoções.</p></div>
-      </div>
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6L19 8.2l-3.5 3.4.8 4.9L12 14.3l-4.3 2.2.8-4.9L5 8.2l4.8-.6L12 3Z"/></svg>
-        <div><h3>Seleção da casa</h3><p>Queijos e kits escolhidos um a um pelo Michel.</p></div>
+      <div class="info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <h3>Pedidos</h3>
+        <p><a href="https://wa.me/5581997571804" target="_blank" rel="noopener">(81) 99757-1804</a><small><a href="https://www.instagram.com/michelfrioselaticinios" target="_blank" rel="noopener">@michelfrioselaticinios</a></small></p>
       </div>
     </div>
   </div>
@@ -350,24 +304,24 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 <section id="catalogo">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">O catálogo</p>
-      <h2>Escolha com calma,<br>peça em <em>segundos</em>.</h2>
-      <p>Adicione os itens à sua lista e envie tudo de uma vez pelo WhatsApp.</p>
-      <p class="price-note"><strong>Valores publicados no Instagram da loja</strong> — cada item mostra o mês da publicação. Confirme o valor do dia no atendimento.</p>
+      <p class="eyebrow">Catálogo da loja</p>
+      <h2>O que tem <em>hoje</em> na Michel</h2>
+      <p>Toque em “Adicionar”, monte sua lista e envie tudo de uma vez. Sem fila, sem ficar digitando item por item.</p>
+      <p class="price-note"><strong>Preços publicados no Instagram da loja</strong> — em cada produto você vê o mês em que o valor foi divulgado. Na hora de fechar o pedido, a gente confirma o preço e a promoção do dia com você.</p>
     </div>
 
     <div class="toolbar">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Buscar queijo coalho, kit, bolo de rolo…" aria-label="Buscar no catálogo">
+        <input id="search" type="search" placeholder="Procurar coalho, kit, bolo de rolo…" aria-label="Buscar no catálogo">
       </div>
-      <div class="filters" id="filters" role="tablist" aria-label="Categorias"></div>
+      <div class="filters" id="filters" aria-label="Categorias"></div>
     </div>
 
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">
-      <span class="serif">Nada por aqui com esse nome.</span>
-      Chame no WhatsApp que a gente encontra para você.
+      <span class="serif">Não achei esse aqui.</span>
+      Chama a gente no WhatsApp que a gente vê pra você.
     </div>
   </div>
 </section>
@@ -376,24 +330,12 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Como pedir</p>
-      <h2>Simples, do seu <em>jeito</em>.</h2>
+      <h2>Três passos e <em>pronto</em></h2>
     </div>
     <div class="steps">
-      <article class="step reveal">
-        <p class="step-num">01</p>
-        <h3>Monte sua lista</h3>
-        <p>Navegue pelo catálogo, busque pelo nome ou filtre por categoria e adicione o que quiser.</p>
-      </article>
-      <article class="step reveal">
-        <p class="step-num">02</p>
-        <h3>Envie pelo WhatsApp</h3>
-        <p>Sua lista chega organizada na conversa da loja, com quantidades e observações.</p>
-      </article>
-      <article class="step reveal">
-        <p class="step-num">03</p>
-        <h3>Receba em casa</h3>
-        <p>Confirmamos preços, promoções do dia e a entrega em domicílio direto com você.</p>
-      </article>
+      <article class="step reveal"><p class="step-num">01</p><h3>Monte sua lista</h3><p>Escolha os produtos aqui no catálogo, na quantidade que você quiser.</p></article>
+      <article class="step reveal"><p class="step-num">02</p><h3>Envie pelo WhatsApp</h3><p>Sua lista chega organizada na conversa da loja, com os preços e suas observações.</p></article>
+      <article class="step reveal"><p class="step-num">03</p><h3>Retire ou receba em casa</h3><p>A gente confirma preço, promoção do dia e combina a entrega com você.</p></article>
     </div>
   </div>
 </section>
@@ -401,38 +343,30 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 <section class="visit" id="contato">
   <div class="wrap visit-grid">
     <div class="reveal">
-      <p class="eyebrow">Visite ou peça</p>
-      <h2>Estamos em <em>Rio Doce</em>, pertinho de você.</h2>
-      <p class="lead">Passe na loja ou peça pelo WhatsApp e receba em domicílio. Acompanhe os stories para as promoções do dia e entre no grupo pelo link da bio do Instagram.</p>
-      <div class="hero-cta">
-        <a class="btn btn-gold" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Michel%20Frios%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-          Pedir no WhatsApp
-        </a>
+      <p class="eyebrow">A loja</p>
+      <h2>Passa aqui ou pede de <em>casa</em> mesmo</h2>
+      <p class="lead">Estamos em Rio Doce, pertinho do Dedé Refeição. Todo dia tem promoção nova nos stories e no grupo — segue a gente pra não perder.</p>
+      <div class="visit-cta">
+        <a class="btn btn-gold" href="https://wa.me/5581997571804?text=Ol%C3%A1!%20Vim%20pelo%20cat%C3%A1logo%20da%20Michel%20Frios%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
         <a class="btn btn-outline" href="https://www.instagram.com/michelfrioselaticinios" target="_blank" rel="noopener">Ver o Instagram</a>
       </div>
     </div>
     <div class="visit-list reveal">
       <div class="visit-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <div>
-          <p class="vr-label">Endereço</p>
-          <p class="vr-value">Rua Bacharel José Mário de Oliveira, 6<small>Rio Doce, Olinda/PE — próximo ao Dedé Refeição</small></p>
-        </div>
+        <div><p class="vr-label">Endereço</p><p class="vr-value">Rua Bacharel José Mário de Oliveira, 6<small>Rio Doce, Olinda/PE — próximo ao Dedé Refeição</small></p></div>
+      </div>
+      <div class="visit-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <div><p class="vr-label">Horário de funcionamento</p><p class="vr-value">Segunda a sábado · 8h às 19h<small>Domingo · 8h às 12h</small></p></div>
       </div>
       <div class="visit-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-        <div>
-          <p class="vr-label">WhatsApp</p>
-          <p class="vr-value"><a href="https://wa.me/5581997571804" target="_blank" rel="noopener">(81) 99757-1804</a><small>Pedidos, dúvidas e reservas</small></p>
-        </div>
+        <div><p class="vr-label">WhatsApp</p><p class="vr-value"><a href="https://wa.me/5581997571804" target="_blank" rel="noopener">(81) 99757-1804</a><small>Pedidos, dúvidas e reservas</small></p></div>
       </div>
       <div class="visit-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
-        <div>
-          <p class="vr-label">Instagram</p>
-          <p class="vr-value"><a href="https://www.instagram.com/michelfrioselaticinios" target="_blank" rel="noopener">@michelfrioselaticinios</a><small>Promoções diárias nos stories</small></p>
-        </div>
+        <div><p class="vr-label">Instagram</p><p class="vr-value"><a href="https://www.instagram.com/michelfrioselaticinios" target="_blank" rel="noopener">@michelfrioselaticinios</a><small>Promoção todo dia nos stories</small></p></div>
       </div>
     </div>
   </div>
@@ -441,10 +375,10 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 <footer>
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <img src="assets/logo.jpg" alt="">
+      <img src="assets/logo.jpg" alt="Michel Frios e Laticínios">
       <div>
-        <p class="serif">Michel Frios e Laticínios</p>
-        <p style="font-size:12.5px">Rio Doce · Olinda/PE</p>
+        <p class="fname">Michel Frios e Laticínios</p>
+        <p>Rua Bacharel José Mário de Oliveira, 6 · Rio Doce, Olinda/PE<br>Seg a sáb 8h–19h · Dom 8h–12h · WhatsApp (81) 99757-1804</p>
       </div>
     </div>
     <p class="credit">Prévia criada pela 081 Digital Studio</p>
@@ -452,7 +386,7 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 </footer>
 
 <button class="float-bag" id="floatBag" type="button" aria-label="Ver minha lista de pedido">
-  <span><b id="floatCount">0 itens</b><small>Toque para revisar e enviar</small></span>
+  <span><b id="floatCount">0 itens</b><small>Toque pra revisar e enviar</small></span>
   <span class="fb-cta">Ver minha lista
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></svg>
   </span>
@@ -461,10 +395,7 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Minha lista de pedido" aria-hidden="true">
   <div class="drawer-head">
-    <div>
-      <p class="eyebrow">Seu pedido</p>
-      <h3>Minha lista</h3>
-    </div>
+    <div><p class="eyebrow">Seu pedido</p><h3>Minha lista</h3></div>
     <button class="drawer-close" id="closeDrawer" type="button" aria-label="Fechar lista">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
@@ -472,14 +403,11 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
     <div class="drawer-total"><span>Total de itens</span><b id="drawerTotal">0</b></div>
-    <div class="drawer-subtotal" id="drawerSubtotalRow" style="display:none"><span>Subtotal estimado<br><small style="font-size:11px;color:#a08b6d">valores publicados no Instagram</small></span><b id="drawerSubtotal">R$ 0,00</b></div>
-    <p class="drawer-note">Subtotal estimado pelos valores publicados no Instagram. Preço do dia, promoções e entrega são confirmados no atendimento.</p>
-    <label for="obs">Observações (opcional)</label>
+    <div class="drawer-subtotal" id="drawerSubtotalRow" style="display:none"><span>Subtotal estimado</span><b id="drawerSubtotal">R$ 0,00</b></div>
+    <p class="drawer-note">Subtotal pelos preços publicados no Instagram. O preço do dia, a promoção e a entrega a gente confirma com você no atendimento.</p>
+    <label for="obs">Alguma observação?</label>
     <textarea id="obs" placeholder="Ex.: entregar à tarde, fatiar o queijo, ponto de referência…"></textarea>
-    <a class="btn btn-gold btn-send" id="sendOrder" href="#" target="_blank" rel="noopener" aria-disabled="true">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
-      Enviar pedido no WhatsApp
-    </a>
+    <a class="btn btn-wine btn-send" id="sendOrder" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido no WhatsApp</a>
   </div>
 </aside>
 
@@ -514,33 +442,39 @@ const items = [
 const tone = {"Queijos":"t-queijos","Provolone":"t-provolone","Kits":"t-kits","Laticínios":"t-laticinios","Congelados":"t-congelados","Doces":"t-doces"};
 const cats = ["Todos", ...new Set(items.map(x => x.c))];
 let cat = "Todos", query = "";
-const cart = new Map(); // índice -> quantidade
-
+const cart = new Map();
 const grid = document.getElementById("grid");
 const filters = document.getElementById("filters");
 const empty = document.getElementById("empty");
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+
+/* Aberto agora? Horário divulgado pela loja: seg–sáb 8h–19h, dom 8h–12h (America/Recife) */
+(function status(){
+  const pill = document.getElementById("statusPill");
+  const txt = document.getElementById("statusText");
+  try{
+    const now = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Recife"}));
+    const day = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
+    const close = day === 0 ? 12*60 : 19*60;
+    const open = mins >= 8*60 && mins < close;
+    pill.classList.add(open ? "open" : "closed");
+    txt.textContent = open ? ("Aberto agora · fecha às " + (day===0 ? "12h" : "19h"))
+                           : (mins < 8*60 ? "Fechado · abre às 8h" : "Fechado agora");
+  }catch(e){ txt.textContent = "Seg a sáb 8h–19h"; }
+})();
 
 cats.forEach(c => {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "pill" + (c === cat ? " active" : "");
   b.textContent = c;
-  b.setAttribute("role", "tab");
-  b.onclick = () => {
-    cat = c;
-    [...filters.children].forEach(x => x.classList.toggle("active", x.textContent === c));
-    render();
-  };
+  b.onclick = () => { cat = c; [...filters.children].forEach(x => x.classList.toggle("active", x.textContent === c)); render(); };
   filters.appendChild(b);
 });
+document.getElementById("search").addEventListener("input", e => { query = norm(e.target.value.trim()); render(); });
 
-document.getElementById("search").addEventListener("input", e => {
-  query = norm(e.target.value.trim());
-  render();
-});
-
-function render() {
+function render(){
   grid.innerHTML = "";
   let shown = 0;
   items.forEach((x, idx) => {
@@ -555,16 +489,14 @@ function render() {
       '<span class="initial" aria-hidden="true">' + x.n.replace(/^(Peça|Barra|Bola|Kit|Leite|Mel) de /, "").charAt(0) + '</span>' +
       '<span class="tile-cat">' + x.c + '</span></div>' +
       '<div class="card-body"><h3>' + x.n + '</h3><p>' + x.d + '</p>' +
-      '<div class="card-foot"><span class="price"><b>' + x.pl + (x.pu ? ' <small>' + x.pu + '</small>' : '') + '</b><span>' + x.pd + ' no Instagram</span></span>' +
+      '<div class="card-foot"><span class="price"><b>' + x.pl + (x.pu ? ' <small>' + x.pu + '</small>' : '') + '</b>' +
+      '<span>' + x.pd + ' no Instagram</span></span>' +
       '<button type="button" class="add-btn' + (inCart ? " in" : "") + '" aria-pressed="' + inCart + '">' +
       (inCart
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Na lista'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar') +
       '</button></div></div>';
-    card.querySelector(".add-btn").onclick = () => {
-      if (cart.has(idx)) cart.delete(idx); else cart.set(idx, 1);
-      render(); syncCart();
-    };
+    card.querySelector(".add-btn").onclick = () => { if (cart.has(idx)) cart.delete(idx); else cart.set(idx, 1); render(); syncCart(); };
     grid.appendChild(card);
   });
   empty.style.display = shown ? "none" : "block";
@@ -574,75 +506,56 @@ function render() {
 const drawer = document.getElementById("drawer");
 const scrim = document.getElementById("scrim");
 const drawerItems = document.getElementById("drawerItems");
+function totalQty(){ let t = 0; cart.forEach(q => t += q); return t; }
+function subtotal(){ let s = 0; cart.forEach((q,i) => { if (items[i].p) s += items[i].p * q; }); return s; }
 
-function totalQty() { let t = 0; cart.forEach(q => t += q); return t; }
-
-function syncCart() {
+function syncCart(){
   const total = totalQty();
   const badge = document.getElementById("bagCount");
   badge.textContent = total;
   badge.classList.toggle("on", total > 0);
-  const floatBag = document.getElementById("floatBag");
-  floatBag.classList.toggle("on", total > 0 && !drawer.classList.contains("on"));
+  document.getElementById("floatBag").classList.toggle("on", total > 0 && !drawer.classList.contains("on"));
   document.getElementById("floatCount").textContent = total + (total === 1 ? " item na lista" : " itens na lista");
   document.getElementById("drawerTotal").textContent = total;
-  let subtotal = 0; cart.forEach((q, i) => { if (items[i].p) subtotal += items[i].p * q; });
-  const subRow = document.getElementById("drawerSubtotalRow");
-  subRow.style.display = subtotal > 0 ? "flex" : "none";
-  document.getElementById("drawerSubtotal").textContent = subtotal.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
-
-  if (!cart.size) {
-    drawerItems.innerHTML = '<div class="drawer-empty"><span class="serif">Sua lista está vazia.</span>Adicione itens do catálogo e envie tudo de uma vez pelo WhatsApp.</div>';
+  const sub = subtotal();
+  document.getElementById("drawerSubtotalRow").style.display = sub > 0 ? "flex" : "none";
+  document.getElementById("drawerSubtotal").textContent = brl(sub);
+  if (!cart.size){
+    drawerItems.innerHTML = '<div class="drawer-empty"><span class="serif">Sua lista tá vazia.</span>Escolha os produtos no catálogo e envie tudo de uma vez.</div>';
   } else {
     drawerItems.innerHTML = "";
     cart.forEach((qty, idx) => {
       const x = items[idx];
       const row = document.createElement("div");
       row.className = "d-item";
-      row.innerHTML =
-        '<div class="d-item-info"><span>' + x.c + '</span><h4>' + x.n + '</h4><small style="color:#9a7b45;font-weight:700">' + x.pl + (x.pu ? ' · ' + x.pu : '') + '</small></div>' +
+      row.innerHTML = '<div class="d-item-info"><span>' + x.c + '</span><h4>' + x.n + '</h4><small>' + x.pl + (x.pu ? ' · ' + x.pu : '') + '</small></div>' +
         '<div class="qty"><button type="button" data-act="dec" aria-label="Diminuir">−</button><b>' + qty + '</b>' +
         '<button type="button" data-act="inc" aria-label="Aumentar">+</button></div>';
-      row.querySelector('[data-act="dec"]').onclick = () => {
-        if (qty <= 1) cart.delete(idx); else cart.set(idx, qty - 1);
-        render(); syncCart();
-      };
-      row.querySelector('[data-act="inc"]').onclick = () => {
-        cart.set(idx, qty + 1); syncCart();
-      };
+      row.querySelector('[data-act="dec"]').onclick = () => { if (qty <= 1) cart.delete(idx); else cart.set(idx, qty - 1); render(); syncCart(); };
+      row.querySelector('[data-act="inc"]').onclick = () => { cart.set(idx, qty + 1); syncCart(); };
       drawerItems.appendChild(row);
     });
   }
   updateSendLink();
 }
 
-function updateSendLink() {
+function updateSendLink(){
   const send = document.getElementById("sendOrder");
-  if (!cart.size) { send.href = "#"; send.setAttribute("aria-disabled", "true"); return; }
+  if (!cart.size){ send.href = "#"; send.setAttribute("aria-disabled", "true"); return; }
   const lines = [...cart.entries()].map(([idx, qty]) => "• " + qty + "x " + items[idx].n + " (" + items[idx].pl + (items[idx].pu ? " " + items[idx].pu : "") + ")").join("\n");
-  let subtotal = 0; cart.forEach((q, i) => { if (items[i].p) subtotal += items[i].p * q; });
   const obs = document.getElementById("obs").value.trim();
   let msg = "Olá! Vim pelo catálogo da Michel Frios e quero pedir:\n" + lines;
   if (obs) msg += "\n\nObservações: " + obs;
-  if (subtotal > 0) msg += "\n\nSubtotal estimado (valores publicados no Instagram): " + subtotal.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
-  msg += "\n\nPode confirmar os preços do dia, as promoções e a entrega?";
+  const sub = subtotal();
+  if (sub > 0) msg += "\n\nSubtotal estimado (preços publicados no Instagram): " + brl(sub);
+  msg += "\n\nPode confirmar o preço do dia, a promoção e a entrega?";
   send.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   send.setAttribute("aria-disabled", "false");
 }
 document.getElementById("obs").addEventListener("input", updateSendLink);
 
-function openDrawer() {
-  drawer.classList.add("on"); scrim.classList.add("on");
-  drawer.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  document.getElementById("floatBag").classList.remove("on");
-}
-function closeDrawer() {
-  drawer.classList.remove("on"); scrim.classList.remove("on");
-  drawer.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  syncCart();
-}
+function openDrawer(){ drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; document.getElementById("floatBag").classList.remove("on"); }
+function closeDrawer(){ drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; syncCart(); }
 document.getElementById("openBag").onclick = openDrawer;
 document.getElementById("floatBag").onclick = openDrawer;
 document.getElementById("closeDrawer").onclick = closeDrawer;
@@ -650,9 +563,9 @@ scrim.onclick = closeDrawer;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 const io = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 render();
 syncCart();
