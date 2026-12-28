@@ -140,7 +140,14 @@ section{padding:88px 0}
 .card-body h3{font-family:"Fraunces",serif;font-size:19px;font-weight:600;line-height:1.22}
 .card-body p{font-size:13.5px;color:var(--muted);flex:1}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
-.price{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9a7b45}
+.price{display:flex;flex-direction:column;gap:2px}
+.price b{font-family:"Fraunces",serif;font-size:21px;font-weight:600;color:var(--wine-900);letter-spacing:.01em;line-height:1}
+.price b small{font-family:"Manrope",sans-serif;font-size:11px;font-weight:700;color:#9a7b45;letter-spacing:.04em}
+.price span{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a08b6d}
+.price-note{margin-top:18px;font-size:12.5px;color:#8a755a;letter-spacing:.02em}
+.price-note strong{color:#9a7b45}
+.drawer-subtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.drawer-subtotal b{font-family:"Fraunces",serif;font-size:20px;color:var(--wine-900)}
 .add-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--wine-900);
   color:var(--wine-900);font-size:13px;font-weight:800;transition:all .25s ease}
 .add-btn svg{width:13px;height:13px}
@@ -345,7 +352,8 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
     <div class="sec-head reveal">
       <p class="eyebrow">O catálogo</p>
       <h2>Escolha com calma,<br>peça em <em>segundos</em>.</h2>
-      <p>Adicione os itens à sua lista e envie tudo de uma vez pelo WhatsApp. Preços e promoções do dia são confirmados no atendimento.</p>
+      <p>Adicione os itens à sua lista e envie tudo de uma vez pelo WhatsApp.</p>
+      <p class="price-note"><strong>Valores publicados no Instagram da loja</strong> — cada item mostra o mês da publicação. Confirme o valor do dia no atendimento.</p>
     </div>
 
     <div class="toolbar">
@@ -464,7 +472,8 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
   <div class="drawer-items" id="drawerItems"></div>
   <div class="drawer-foot">
     <div class="drawer-total"><span>Total de itens</span><b id="drawerTotal">0</b></div>
-    <p class="drawer-note">Preços, promoções do dia e entrega são confirmados no atendimento pelo WhatsApp.</p>
+    <div class="drawer-subtotal" id="drawerSubtotalRow" style="display:none"><span>Subtotal estimado<br><small style="font-size:11px;color:#a08b6d">valores publicados no Instagram</small></span><b id="drawerSubtotal">R$ 0,00</b></div>
+    <p class="drawer-note">Subtotal estimado pelos valores publicados no Instagram. Preço do dia, promoções e entrega são confirmados no atendimento.</p>
     <label for="obs">Observações (opcional)</label>
     <textarea id="obs" placeholder="Ex.: entregar à tarde, fatiar o queijo, ponto de referência…"></textarea>
     <a class="btn btn-gold btn-send" id="sendOrder" href="#" target="_blank" rel="noopener" aria-disabled="true">
@@ -477,25 +486,30 @@ footer{background:var(--wine-950);color:rgba(247,241,229,.66);padding:44px 0 120
 <script>
 const WA = "5581997571804";
 const items = [
-  {n:"Peça de Queijo Coalho", c:"Queijos", d:"O queridinho para assar, com aquele dourado perfeito."},
-  {n:"Barra de Queijo Coalho para Assar", c:"Queijos", d:"Barra de coalho pronta para a grelha e o espetinho."},
-  {n:"Queijo Manteiga — com e sem raspa", c:"Queijos", d:"Clássico nordestino, macio e cheio de sabor."},
-  {n:"Bola de Queijo do Reino", c:"Queijos", d:"Peça inteira para fatiar em casa ou montar a tábua."},
-  {n:"Mussarela Aurora", c:"Queijos", d:"Para pizza, sanduíche e aquele queijo derretendo."},
-  {n:"Provolone Defumado", c:"Provolone", d:"Defumado no ponto, para petisco e tábua de frios."},
-  {n:"Provolone Sabores", c:"Provolone", d:"Pimenta, orégano ou natural — escolha o seu favorito."},
-  {n:"Provolone Desidratado Artesanal 40g", c:"Provolone", d:"Crocante e artesanal, perfeito para acompanhar."},
-  {n:"Kit Tábua de Frios", c:"Kits", d:"Kit pronto para montar a tábua e receber bem."},
-  {n:"Kit Palito", c:"Kits", d:"Praticidade para petiscar sem trabalho nenhum."},
-  {n:"Kit Provoleto", c:"Kits", d:"Kit de provolone para quem ama queijo de verdade."},
-  {n:"Kit Feijoada Perdigão", c:"Kits", d:"O kit completo para a feijoada do fim de semana."},
-  {n:"Manteiga de Pote Pastosa", c:"Laticínios", d:"Cremosa, recomendada pelo Michel."},
-  {n:"Leite Betânia Kids", c:"Laticínios", d:"Para a lancheira da criançada."},
-  {n:"Iogurtes", c:"Laticínios", d:"Opções para o café da manhã e o lanche."},
-  {n:"Hot Pocket Sadia X-Frango 145g", c:"Congelados", d:"Sabor bacon e barbecue — é só esquentar."},
-  {n:"Bolo de Rolo Paçoca 300g", c:"Doces", d:"Bolo de rolo com sabor de paçoca."},
-  {n:"Bolo de Rolo Beijinho 300g", c:"Doces", d:"Bolo de rolo sabor beijinho, nova embalagem."},
-  {n:"Mel Italiano Puro e Mel do Engenho", c:"Doces", d:"Mel puro para acompanhar queijo e coalhada."}
+  {n:"Peça de Queijo Coalho", c:"Queijos", d:"O queridinho para assar, com aquele dourado perfeito.", p:23.99, pl:"R$ 23,99", pu:"no dinheiro · R$ 24,99 no cartão", pd:"publicado jun/2026"},
+  {n:"Barra de Queijo Coalho para Assar", c:"Queijos", d:"Barra de coalho pronta para a grelha e o espetinho.", p:22.99, pl:"R$ 22,99", pu:"no dinheiro · R$ 23,99 no cartão", pd:"publicado abr/2026"},
+  {n:"Queijo Coalho Dulacti — por kg", c:"Queijos", d:"Bom pra brasa: churrasco, espeto e queijo assado.", p:29.00, pl:"R$ 29,00", pu:"o kg", pd:"destaque set/2026"},
+  {n:"Queijo Furadinho Gernol — por kg", c:"Queijos", d:"Você escolhe o valor e a loja pesa na hora.", p:34.99, pl:"R$ 34,99", pu:"o kg", pd:"destaque set/2026"},
+  {n:"Queijo Manteiga — com e sem raspa", c:"Queijos", d:"Clássico nordestino, macio e cheio de sabor.", p:10.99, pl:"R$ 10,99", pu:"a peça", pd:"publicado jun/2026"},
+  {n:"Bola de Queijo do Reino", c:"Queijos", d:"Peça inteira para fatiar em casa ou montar a tábua.", p:25.99, pl:"R$ 25,99", pu:"a peça", pd:"publicado jun/2026"},
+  {n:"Mussarela Aurora", c:"Queijos", d:"Para pizza, sanduíche e aquele queijo derretendo.", p:15.90, pl:"R$ 15,90", pu:"", pd:"publicado abr/2026"},
+  {n:"Mussarela Vila Rica — por kg", c:"Queijos", d:"Peça de mussarela fatiada na hora, no peso que você quiser.", p:31.99, pl:"R$ 31,99", pu:"o kg", pd:"destaque set/2026"},
+  {n:"Provolone Defumado", c:"Provolone", d:"Defumado no ponto, para petisco e tábua de frios.", p:11.50, pl:"R$ 11,50", pu:"a peça", pd:"publicado jun/2026"},
+  {n:"Provolone Sabores", c:"Provolone", d:"Pimenta, orégano ou natural — escolha o seu favorito.", p:11.50, pl:"R$ 11,50", pu:"cada", pd:"publicado jun/2026"},
+  {n:"Provolone Desidratado Artesanal 40g", c:"Provolone", d:"Crocante e artesanal, perfeito para acompanhar.", p:9.99, pl:"R$ 9,99", pu:"", pd:"publicado abr/2026"},
+  {n:"Kit Tábua de Frios", c:"Kits", d:"Kit pronto para montar a tábua e receber bem.", p:12.50, pl:"R$ 12,50", pu:"", pd:"publicado abr/2026"},
+  {n:"Kit Palito", c:"Kits", d:"Praticidade para petiscar sem trabalho nenhum.", p:20.99, pl:"R$ 20,99", pu:"", pd:"publicado jun/2026"},
+  {n:"Kit Provoleto", c:"Kits", d:"Kit de provolone para quem ama queijo de verdade.", p:26.99, pl:"R$ 26,99", pu:"", pd:"publicado jun/2026"},
+  {n:"Kit Feijoada Perdigão", c:"Kits", d:"O kit completo para a feijoada do fim de semana.", p:14.99, pl:"R$ 14,99", pu:"", pd:"publicado abr/2026"},
+  {n:"Linguiça Calabresa 400g", c:"Kits", d:"Reposição fresquinha para feijoada, pizza e petisco.", p:11.99, pl:"R$ 11,99", pu:"", pd:"destaque jul/2026"},
+  {n:"Manteiga de Pote Pastosa", c:"Laticínios", d:"Cremosa, recomendada pelo Michel.", p:7.99, pl:"R$ 7,99", pu:"", pd:"publicado abr/2026"},
+  {n:"Leite Betânia Kids", c:"Laticínios", d:"Para a lancheira da criançada.", p:4.99, pl:"R$ 4,99", pu:"6 unidades", pd:"publicado abr/2026"},
+  {n:"Iogurtes", c:"Laticínios", d:"Opções para o café da manhã e o lanche.", p:9.99, pl:"R$ 9,99", pu:"3 unidades", pd:"publicado abr/2026"},
+  {n:"Hot Pocket Sadia X-Frango 145g", c:"Congelados", d:"Sabor bacon e barbecue — é só esquentar.", p:6.00, pl:"R$ 6,00", pu:"1 un. · 2 por R$ 9,99", pd:"publicado abr/2026"},
+  {n:"Bolo de Rolo Paçoca 300g", c:"Doces", d:"Bolo de rolo com sabor de paçoca.", p:11.99, pl:"R$ 11,99", pu:"", pd:"publicado abr/2026"},
+  {n:"Bolo de Rolo Beijinho 300g", c:"Doces", d:"Bolo de rolo sabor beijinho, nova embalagem.", p:13.50, pl:"R$ 13,50", pu:"", pd:"destaque nov/2026"},
+  {n:"Bolo de Rolo Sabores 300g", c:"Doces", d:"Doce de leite, morango, café, maracujá, churros, chocolate e mais.", p:11.50, pl:"R$ 11,50", pu:"a partir de", pd:"destaque nov/2026"},
+  {n:"Mel do Engenho Capibarim 300g", c:"Doces", d:"Mel de engenho artesanal. Mel italiano puro: consultar.", p:9.99, pl:"R$ 9,99", pu:"", pd:"publicado abr/2026"}
 ];
 const tone = {"Queijos":"t-queijos","Provolone":"t-provolone","Kits":"t-kits","Laticínios":"t-laticinios","Congelados":"t-congelados","Doces":"t-doces"};
 const cats = ["Todos", ...new Set(items.map(x => x.c))];
@@ -531,7 +545,7 @@ function render() {
   let shown = 0;
   items.forEach((x, idx) => {
     if (cat !== "Todos" && x.c !== cat) return;
-    if (query && !norm(x.n + " " + x.c + " " + x.d).includes(query)) return;
+    if (query && !norm(x.n + " " + x.c + " " + x.d + " " + x.pl).includes(query)) return;
     shown++;
     const inCart = cart.has(idx);
     const card = document.createElement("article");
@@ -541,7 +555,7 @@ function render() {
       '<span class="initial" aria-hidden="true">' + x.n.replace(/^(Peça|Barra|Bola|Kit|Leite|Mel) de /, "").charAt(0) + '</span>' +
       '<span class="tile-cat">' + x.c + '</span></div>' +
       '<div class="card-body"><h3>' + x.n + '</h3><p>' + x.d + '</p>' +
-      '<div class="card-foot"><span class="price">Consultar preço</span>' +
+      '<div class="card-foot"><span class="price"><b>' + x.pl + (x.pu ? ' <small>' + x.pu + '</small>' : '') + '</b><span>' + x.pd + ' no Instagram</span></span>' +
       '<button type="button" class="add-btn' + (inCart ? " in" : "") + '" aria-pressed="' + inCart + '">' +
       (inCart
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>Na lista'
@@ -572,6 +586,10 @@ function syncCart() {
   floatBag.classList.toggle("on", total > 0 && !drawer.classList.contains("on"));
   document.getElementById("floatCount").textContent = total + (total === 1 ? " item na lista" : " itens na lista");
   document.getElementById("drawerTotal").textContent = total;
+  let subtotal = 0; cart.forEach((q, i) => { if (items[i].p) subtotal += items[i].p * q; });
+  const subRow = document.getElementById("drawerSubtotalRow");
+  subRow.style.display = subtotal > 0 ? "flex" : "none";
+  document.getElementById("drawerSubtotal").textContent = subtotal.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 
   if (!cart.size) {
     drawerItems.innerHTML = '<div class="drawer-empty"><span class="serif">Sua lista está vazia.</span>Adicione itens do catálogo e envie tudo de uma vez pelo WhatsApp.</div>';
@@ -582,7 +600,7 @@ function syncCart() {
       const row = document.createElement("div");
       row.className = "d-item";
       row.innerHTML =
-        '<div class="d-item-info"><span>' + x.c + '</span><h4>' + x.n + '</h4></div>' +
+        '<div class="d-item-info"><span>' + x.c + '</span><h4>' + x.n + '</h4><small style="color:#9a7b45;font-weight:700">' + x.pl + (x.pu ? ' · ' + x.pu : '') + '</small></div>' +
         '<div class="qty"><button type="button" data-act="dec" aria-label="Diminuir">−</button><b>' + qty + '</b>' +
         '<button type="button" data-act="inc" aria-label="Aumentar">+</button></div>';
       row.querySelector('[data-act="dec"]').onclick = () => {
@@ -601,11 +619,13 @@ function syncCart() {
 function updateSendLink() {
   const send = document.getElementById("sendOrder");
   if (!cart.size) { send.href = "#"; send.setAttribute("aria-disabled", "true"); return; }
-  const lines = [...cart.entries()].map(([idx, qty]) => "• " + qty + "x " + items[idx].n).join("\n");
+  const lines = [...cart.entries()].map(([idx, qty]) => "• " + qty + "x " + items[idx].n + " (" + items[idx].pl + (items[idx].pu ? " " + items[idx].pu : "") + ")").join("\n");
+  let subtotal = 0; cart.forEach((q, i) => { if (items[i].p) subtotal += items[i].p * q; });
   const obs = document.getElementById("obs").value.trim();
   let msg = "Olá! Vim pelo catálogo da Michel Frios e quero pedir:\n" + lines;
   if (obs) msg += "\n\nObservações: " + obs;
-  msg += "\n\nPode me passar os preços, as promoções do dia e a entrega?";
+  if (subtotal > 0) msg += "\n\nSubtotal estimado (valores publicados no Instagram): " + subtotal.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+  msg += "\n\nPode confirmar os preços do dia, as promoções e a entrega?";
   send.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   send.setAttribute("aria-disabled", "false");
 }
